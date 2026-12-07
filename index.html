@@ -1,0 +1,400 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ansh Balwani | Portfolio</title>
+
+  <!-- Fonts from Google Fonts: Gasoek One (big text) and Inter (small text) -->
+  <link href="https://fonts.googleapis.com/css2?family=Gasoek+One&family=Inter:wght@400;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== CSS: this part controls how the website LOOKS =====
+       Note: "vw" means a % of the screen width (10vw = 10% of the width).
+       That keeps everything in the same proportions as my Figma design. */
+
+    /* ----- Colours and noise (change colours here) ----- */
+    :root {
+      --black: #000000;
+      --white: #ffffff;
+      /* The grainy noise texture (built in, no image needed) */
+      --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+    }
+
+    /* ----- Whole page ----- */
+    html {
+      scroll-behavior: smooth;   /* smooth scrolling when a menu link is clicked */
+      scroll-padding-top: 4vw;   /* so the menu doesn't cover the section titles */
+    }
+    body {
+      margin: 0;
+      background-color: var(--black);
+      color: var(--white);
+      font-family: "Inter", Arial, sans-serif;
+    }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ----- Menu bar at the top (stays visible while scrolling) ----- */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 3.8vw;
+      padding: 0 2vw 0 2.8vw;
+      background-color: var(--black);
+      background-image: var(--noise);
+      font-family: "Gasoek One", sans-serif;
+      font-size: 2.2vw;
+    }
+    .nav-links {
+      display: flex;
+      gap: 4.5vw;
+    }
+
+    /* ----- Every section (Home, About, Work, Contact) ----- */
+    .section {
+      position: relative;        /* lets pictures be placed inside the section */
+      overflow: hidden;          /* stops sideways scrolling */
+      background-color: var(--black);
+      background-image: var(--noise);
+    }
+
+    /* ----- Pictures ----- */
+    .picture {
+      position: absolute;
+    }
+    .picture img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;         /* crops the picture to fit its box */
+    }
+    /* Light grey box shown ONLY for the About Me text box and Skills box
+       until the picture is added (the picture covers it) */
+    .grey-box {
+      background-color: rgba(255, 255, 255, 0.15);
+    }
+
+    /* ----- Big titles (WORK, CONTACT) ----- */
+    .big-title {
+      position: absolute;
+      margin: 0;
+      font-family: "Gasoek One", sans-serif;
+      font-weight: 400;
+      line-height: 0.8;
+    }
+
+    /* ===== HOME ===== */
+    .home {
+      height: 58vw;
+    }
+    .home-title {
+      position: absolute;
+      left: 1.2vw;
+      top: 2vw;
+      margin: 0;
+      font-family: "Gasoek One", sans-serif;
+      font-weight: 400;
+      font-size: 19vw;
+      line-height: 0.8;
+    }
+    .home-text {
+      position: absolute;
+      left: 1.3vw;
+      top: 34.2vw;
+      margin: 0;
+      font-weight: 800;
+      font-size: 1.15vw;
+      line-height: 1.2;
+    }
+    .home-picture {
+      right: 0;
+      bottom: 0;
+      width: 43vw;
+      aspect-ratio: 43 / 45;
+    }
+
+    /* ===== ABOUT ME ===== */
+    .about {
+      height: 72vw;
+    }
+    /* "ABOUT ME" is drawn so it always fits the screen width */
+    .about-title {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      margin: 0;
+      line-height: 0;
+    }
+    .about-title svg {
+      display: block;
+      width: 100%;
+      overflow: visible;
+    }
+    .about-title text {
+      font-family: "Gasoek One", sans-serif;
+      font-size: 210px;
+      fill: var(--white);
+    }
+    .about-picture {
+      left: 0;
+      bottom: 0;
+      width: 30vw;
+      aspect-ratio: 38 / 44;
+    }
+    .about-text-box {
+      left: 37.7vw;
+      top: 20.9vw;
+      width: 62vw;
+      aspect-ratio: 683 / 233;
+    }
+    .skills-box {
+      left: 52.5vw;
+      top: 46vw;
+      width: 47.5vw;
+      aspect-ratio: 520 / 153;
+    }
+
+    /* ===== WORK (Project 01 and Project 02) ===== */
+    .project {
+      height: 71.5vw;
+    }
+    .work-title {
+      right: 0.2vw;
+      top: 0.3vw;
+      font-size: 7.6vw;
+    }
+    .number {
+      position: absolute;
+      left: 2.5vw;
+      top: 2.5vw;
+      padding: 0 1.2vw;
+      background-color: #e8e8e8;
+      color: #1a1a1a;
+      font-weight: 800;
+      font-size: 6.2vw;
+      line-height: 1.2;
+      letter-spacing: -0.3vw;
+    }
+    .project-text {
+      position: absolute;
+      margin: 0;
+      font-weight: 800;
+      font-size: 2.1vw;
+      line-height: 1.28;
+    }
+    /* Project 01 */
+    .project1-picture {
+      left: 3.6vw;
+      top: 13.6vw;
+      width: 38vw;
+      aspect-ratio: 417 / 543;
+    }
+    .project1-text {
+      left: 44.8vw;
+      top: 13.2vw;
+      width: 54vw;
+    }
+    /* Project 02 */
+    .project2-text {
+      left: 1.5vw;
+      top: 15.2vw;
+      width: 56vw;
+      text-align: right;
+    }
+    .project2-picture {
+      left: 59.5vw;
+      top: 15vw;
+      width: 36.7vw;
+      aspect-ratio: 404 / 538;
+    }
+    .project2 .number {
+      width: 15.5vw;
+      box-sizing: border-box;
+    }
+
+    /* ===== CONTACT ===== */
+    .contact {
+      height: 71vw;
+      /* red / orange / maroon colours */
+      background-image: var(--noise),
+        linear-gradient(180deg, #c9301f 0%, #e0502a 20%, #e8792c 34%, #d93d2b 46%, #a52a20 68%, #5a1a1c 100%);
+    }
+    .contact-title {
+      left: 1.8vw;
+      top: 0.3vw;
+      font-size: 7.4vw;
+    }
+    .contact-left-picture {
+      left: 0;
+      bottom: 0;
+      width: 31.4vw;
+      aspect-ratio: 345 / 520;
+    }
+    .contact-right-picture {
+      right: 0;
+      top: 0;
+      width: 31.2vw;
+      aspect-ratio: 343 / 565;
+    }
+    .contact-qr {
+      left: 40vw;
+      top: 24vw;
+      width: 19.7vw;
+      aspect-ratio: 217 / 256;
+    }
+    /* show the torn-paper artworks fully (no cropping) */
+    .contact-left-picture img,
+    .contact-right-picture img {
+      object-fit: contain;
+    }
+
+    /* ===== PHONES AND SMALL SCREENS =====
+       Everything is placed one under the other so nothing overlaps. */
+    @media (max-width: 700px) {
+      .navbar {
+        height: 7vw;
+        font-size: 3.8vw;
+        padding: 0 3vw;
+      }
+      html {
+        scroll-padding-top: 7vw;
+      }
+      .nav-links {
+        gap: 3vw;
+      }
+
+      /* sections grow to fit their content */
+      .home, .about, .project, .contact {
+        height: auto;
+        padding: 6vw 4vw 10vw;
+        box-sizing: border-box;
+      }
+
+      /* all items stop being "placed" and just stack */
+      .home-title, .home-text, .about-title, .big-title, .number, .project-text,
+      .picture, .about-text-box, .skills-box {
+        position: static;
+        width: 100%;
+        margin: 4vw 0;
+      }
+      .home-title { font-size: 21vw; }
+      .home-text { font-size: 3.6vw; }
+      .big-title { font-size: 17vw; }
+      .number { width: auto; display: inline-block; font-size: 14vw; }
+      .project2 .number { width: auto; }
+      .project-text { font-size: 4.6vw; }
+      .project2-text { text-align: left; }
+      .contact-qr { width: 70%; margin-left: auto; margin-right: auto; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ===== MENU BAR (always at the top) ===== -->
+  <nav class="navbar">
+    <a href="#home">ANSH BALWANI</a>
+    <div class="nav-links">
+      <a href="#about">ABOUT ME</a>
+      <a href="#work">WORK</a>
+      <a href="#contact">CONTACT</a>
+    </div>
+  </nav>
+
+
+  <!-- ===== 1. HOME ===== -->
+  <section id="home" class="section home">
+    <h1 class="home-title">PORT<br>FOLIO</h1>
+    <p class="home-text">"I'm a designer in the making, constantly experimenting with ideas,<br>visuals and creative possibilities."</p>
+
+    <!-- PICTURE: put your image in the images folder and name it home-illustration.png -->
+    <div class="picture home-picture">
+      <img src="cover.png" alt="Home illustration">
+    </div>
+  </section>
+
+
+  <!-- ===== 2. ABOUT ME ===== -->
+  <section id="about" class="section about">
+    <h2 class="about-title">
+      <svg viewBox="0 0 1100 160" role="img" aria-label="About me">
+        <text x="8" y="152" textLength="1084" lengthAdjust="spacingAndGlyphs">ABOUT ME</text>
+      </svg>
+    </h2>
+
+    <!-- PICTURE: about-portrait.png -->
+    <div class="picture about-picture">
+      <img src="image copy.png" alt="About me portrait">
+    </div>
+
+    <!-- PICTURE: the "About me" text box, saved as about-text-box.png -->
+    <div class="picture grey-box about-text-box">
+      <img src="about me.png" alt="">
+    </div>
+
+    <!-- PICTURE: the "Software skills" box, saved as software-skills-box.png -->
+    <div class="picture grey-box skills-box">
+      <img src="software.png" alt="">
+    </div>
+  </section>
+
+
+  <!-- ===== 3. WORK - PROJECT 01 ===== -->
+  <section id="work" class="section project project1">
+    <h2 class="big-title work-title">WORK</h2>
+    <div class="number">01.</div>
+
+    <!-- PICTURE: project-01.jpg -->
+    <div class="picture project1-picture">
+      <img src="artwork1.png" alt="Project 01 artwork">
+    </div>
+
+    <p class="project-text project1-text">An exploration of expressive doodle art,<br>combining playful characters, bold patterns<br>and vibrant colors.<br>This piece brings together different shapes,<br>illustrations and visual elements to<br>create a lively composition filled with energy and personality.</p>
+  </section>
+
+
+  <!-- ===== 4. WORK - PROJECT 02 ===== -->
+  <section id="project-02" class="section project project2">
+    <h2 class="big-title work-title">WORK</h2>
+    <div class="number">02.</div>
+
+    <p class="project-text project2-text">A detailed exploration of line work, patterns and imaginative characters. Through intricate outlines and selective use of color, this artwork explores how simple shapes and repeated forms can come together to create an engaging visual composition.</p>
+
+    <!-- PICTURE: project-02.jpg -->
+    <div class="picture project2-picture">
+      <img src="artwork2.png" alt="Project 02 artwork">
+    </div>
+  </section>
+
+
+  <!-- ===== 5. CONTACT ===== -->
+  <section id="contact" class="section contact">
+    <h2 class="big-title contact-title">CONTACT</h2>
+
+    <!-- PICTURE: contact-artwork-left.png -->
+    <div class="picture contact-left-picture">
+      <img src="contact1.png" alt="Contact artwork left">
+    </div>
+
+    <!-- PICTURE: contact-qr.png (the Instagram QR code) -->
+    <div class="picture contact-qr">
+      <img src="QR.png" alt="QR code for @balwaniansh">
+    </div>
+
+    <!-- PICTURE: contact-artwork-right.png -->
+    <div class="picture contact-right-picture">
+      <img src="conatct.png" alt="Contact artwork right">
+    </div>
+  </section>
+
+</body>
+</html>
